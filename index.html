@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesan Untukmu ❤️</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #1e1b4b, #312e81, #4f46e5);
+    overflow: hidden;
+}
+
+.font-question {
+    font-family: 'Gochi Hand', cursive;
+}
+
+.glass {
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(16px);
+}
+
+/* YES button */
+#yes-button {
+    position: relative;
+    z-index: 10;
+}
+
+/* NO button */
+#no-button {
+    position: absolute;
+    z-index: 9999;
+    transition: all 0.25s ease;
+}
+</style>
+</head>
+
+<body class="text-white min-h-screen flex items-center justify-center p-4">
+
+<!-- CARD UTAMA -->
+<div id="main-content"
+     class="glass p-8 md:p-12 rounded-2xl shadow-2xl text-center max-w-lg w-full transition-all duration-500">
+
+    <img src="img/p1.jpg"
+         class="w-40 h-40 mx-auto rounded-full border-4 border-pink-400 shadow-lg mb-6 object-cover">
+
+    <h1 class="font-question text-4xl md:text-5xl text-pink-400 mb-4">
+        Heeey kamuuu...
+    </h1>
+
+    <p class="font-question text-2xl text-gray-200 mb-6">
+        Aku punya pertanyaan penting 😳
+    </p>
+
+    <p class="text-xl font-semibold mb-8">
+        Maukah kamu Sayang ga sama aku? 🥺
+    </p>
+
+    <!-- AREA BUTTON -->
+    <div id="button-area"
+         class="relative flex justify-center items-center gap-8 min-h-[120px] -mt-4">
+
+        <button id="yes-button"
+                class="bg-green-500 hover:bg-green-600 px-10 py-3 rounded-xl font-bold text-lg shadow-lg transition transform hover:scale-110">
+            Sayang!
+        </button>
+
+        <button id="no-button"
+                class="bg-red-500 hover:bg-red-600 px-10 py-3 rounded-xl font-bold text-lg shadow-lg">
+            TIDAK.
+        </button>
+    </div>
+</div>
+
+<!-- CARD SUKSES -->
+<div id="success-message"
+     class="hidden glass p-8 md:p-12 rounded-2xl shadow-2xl text-center max-w-lg w-full transition-all duration-500 scale-0 opacity-0">
+
+    <img src="img/p2.jpg"
+         class="w-40 h-40 mx-auto rounded-full border-4 border-green-400 shadow-lg mb-6 object-cover">
+
+    <h1 class="font-question text-5xl text-green-400 mb-4">
+        YAAAAAY 💖
+    </h1>
+
+    <p class="font-question text-2xl text-gray-200 mb-6">
+        Aku seneng banget Sayang 😭❤️
+    </p>
+
+    <!-- <p class="text-gray-300">
+        Sekarang chat aku ya 😚
+    </p> -->
+</div>
+
+<script>
+const yesButton = document.getElementById("yes-button");
+const noButton = document.getElementById("no-button");
+const mainContent = document.getElementById("main-content");
+const successMessage = document.getElementById("success-message");
+const buttonArea = document.getElementById("button-area");
+
+const texts = [
+    "Eh?",
+    "Yakin?",
+    "Jangan gitu 😢",
+    "Plisss 🥺",
+    "Aku baik loh 😭",
+    "Klik SAYANG aja ❤️"
+];
+
+let scale = 1;
+let textIndex = 0;
+
+// YES CLICK
+yesButton.onclick = () => {
+    mainContent.classList.add("scale-0", "opacity-0");
+    setTimeout(() => {
+        mainContent.classList.add("hidden");
+        successMessage.classList.remove("hidden");
+        successMessage.classList.remove("scale-0", "opacity-0");
+        successMessage.classList.add("scale-100", "opacity-100");
+    }, 500);
+};
+
+// NO MOVE
+function moveNo() {
+    const area = buttonArea.getBoundingClientRect();
+    const btn = noButton.getBoundingClientRect();
+
+    const padding = 10;
+    const maxX = area.width - btn.width - padding;
+    const maxY = area.height - btn.height - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noButton.style.left = `${x}px`;
+    noButton.style.top = `${y}px`;
+
+    scale += 0.15;
+    yesButton.style.transform = `scale(${scale})`;
+
+    textIndex = (textIndex + 1) % texts.length;
+    noButton.innerText = texts[textIndex];
+}
+
+noButton.addEventListener("mouseover", moveNo);
+noButton.addEventListener("click", moveNo);
+</script>
+
+</body>
+</html>
